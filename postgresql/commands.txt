@@ -1,0 +1,39 @@
+﻿winget install -e --id Docker.DockerDesktop
+wsl --status
+wsl --install
+docker run --name ticketing-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=local_dev_only -e POSTGRES_DB=event_ticketing -p 127.0.0.1:5433:5432 -d postgres:16
+winget install -e --id Docker.DockerDesktop
+wsl --update
+wsl --set-default-version 2
+wsl -l -v
+Test-Path "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
+$env:Path += ";C:\Program Files\Docker\Docker\resources\bin"
+docker --version
+cd "$HOME\EventProject"
+docker run --name ticketing-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=local_dev_only -e POSTGRES_DB=event_ticketing -p 127.0.0.1:5433:5432 -d postgres:16
+Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+docker run --name ticketing-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=local_dev_only -e POSTGRES_DB=event_ticketing -p 127.0.0.1:5433:5432 -d postgres:16
+docker exec ticketing-pg pg_isready -U postgres -d event_ticketing
+cd "$HOME\EventProject"
+
+Get-Content -Raw postgresql/schema.sql | docker exec -i ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing
+docker exec ticketing-pg psql -U postgres -d event_ticketing -c "\dt"
+Get-ChildItem postgresql\*.sql | Select-Object Name, Length
+cd "$HOME\EventProject"
+Get-ChildItem postgresql\*.sql | Select-Object Name, Length
+docker exec ticketing-pg psql -U postgres -d event_ticketing -c "\dt"
+docker cp postgresql/schema.sql ticketing-pg:/tmp/schema.sql
+docker exec ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing -f /tmp/schema.sql
+docker exec ticketing-pg psql -U postgres -d event_ticketing -c "\dt"
+docker cp postgresql/sample_data.sql ticketing-pg:/tmp/sample_data.sql
+docker exec ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing -f /tmp/sample_data.sql
+docker exec ticketing-pg psql -U postgres -d event_ticketing -c "SELECT * FROM events;"
+docker cp postgresql/queries.sql ticketing-pg:/tmp/queries.sql
+docker exec ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing -f /tmp/queries.sql
+docker cp postgresql/transaction.sql ticketing-pg:/tmp/transaction.sql
+docker exec ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing -f /tmp/transaction.sql
+docker cp postgresql/test_transaction.sql ticketing-pg:/tmp/test_transaction.sql
+docker exec ticketing-pg psql -v ON_ERROR_STOP=1 -U postgres -d event_ticketing -f /tmp/test_transaction.sql
+git add postgresql/
+git commit -m "Implement PostgreSQL database and transactions"
+git push origin main
