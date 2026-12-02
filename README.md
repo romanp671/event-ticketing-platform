@@ -1,6 +1,5 @@
 # Event Ticketing Platform
-#
-#Overview
+Overview
 
 The purpose of this project is to develop an online event ticketing platform that allows users to browse events, purchase tickets, view previous orders, submit reviews, and discover trending events.
 
