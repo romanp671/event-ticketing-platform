@@ -19,7 +19,7 @@ Redis
 
 Docker
 
-Architecture
+# Architecture
 
 The system follows a three-layer architecture consisting of the client, application, and data layers.
 
