@@ -25,7 +25,7 @@ The system follows a three-layer architecture consisting of the client, applicat
 
 PostgreSQL is responsible for structured and transactional data, MongoDB stores flexible event content, and Redis provides caching and popularity rankings. FastAPI connects the three databases through a REST API.
 
-Planned Functionality
+# Planned Functionality
 
 Users
 
