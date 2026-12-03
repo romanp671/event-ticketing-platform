@@ -1,0 +1,105 @@
+Redis connection: True
+
+--- First request ---
+CACHE MISS: event:101:cache
+DATABASE RETRIEVAL: PostgreSQL event 101
+DATABASE RETRIEVAL: MongoDB event 101
+CACHE POPULATED: event:101:cache (TTL 60 seconds)
+TRENDING: event:101 now has 3 views
+{
+  "event_id": 101,
+  "event_name": "Music Festival",
+  "category": "concert",
+  "event_date": "2026-12-15 18:00:00",
+  "status": "scheduled",
+  "venue_name": "Community Arena",
+  "location": "Lancaster, CA",
+  "tickets": [
+    {
+      "ticket_type_id": 1,
+      "ticket_name": "General Admission",
+      "price": "30.00",
+      "available_quantity": 192
+    },
+    {
+      "ticket_type_id": 2,
+      "ticket_name": "VIP",
+      "price": "60.00",
+      "available_quantity": 49
+    }
+  ],
+  "content": {
+    "eventId": 101,
+    "title": "Music Festival",
+    "description": "A live music festival featuring rock and alternative artists.",
+    "tags": [
+      "Music",
+      "Live Entertainment"
+    ],
+    "performers": [
+      "The Midnight Band",
+      "Electric Avenue"
+    ],
+    "genres": [
+      "Rock",
+      "Alternative"
+    ],
+    "ageRestriction": 18,
+    "reviews": [
+      {
+        "userId": 1,
+        "rating": 5,
+        "comment": "Great music and atmosphere.",
+        "createdAt": "2026-11-15 14:30:00"
+      }
+    ]
+  }
+}
+Remaining TTL: 60 seconds
+
+--- Second request ---
+CACHE HIT: event:101:cache
+TRENDING: event:101 now has 4 views
+PASS: same data returned; two views recorded
+
+--- View other events ---
+CACHE MISS: event:102:cache
+DATABASE RETRIEVAL: PostgreSQL event 102
+DATABASE RETRIEVAL: MongoDB event 102
+CACHE POPULATED: event:102:cache (TTL 60 seconds)
+TRENDING: event:102 now has 2 views
+CACHE MISS: event:103:cache
+DATABASE RETRIEVAL: PostgreSQL event 103
+DATABASE RETRIEVAL: MongoDB event 103
+CACHE POPULATED: event:103:cache (TTL 60 seconds)
+TRENDING: event:103 now has 3 views
+CACHE MISS: event:104:cache
+DATABASE RETRIEVAL: PostgreSQL event 104
+DATABASE RETRIEVAL: MongoDB event 104
+CACHE POPULATED: event:104:cache (TTL 60 seconds)
+TRENDING: event:104 now has 2 views
+CACHE MISS: event:105:cache
+DATABASE RETRIEVAL: PostgreSQL event 105
+DATABASE RETRIEVAL: MongoDB event 105
+CACHE POPULATED: event:105:cache (TTL 60 seconds)
+TRENDING: event:105 now has 4 views
+CACHE MISS: event:106:cache
+DATABASE RETRIEVAL: PostgreSQL event 106
+DATABASE RETRIEVAL: MongoDB event 106
+CACHE POPULATED: event:106:cache (TTL 60 seconds)
+TRENDING: event:106 now has 2 views
+CACHE HIT: event:103:cache
+TRENDING: event:103 now has 4 views
+CACHE HIT: event:105:cache
+TRENDING: event:105 now has 5 views
+CACHE HIT: event:105:cache
+TRENDING: event:105 now has 6 views
+
+--- Top 10 Trending Events ---
+1. event:105 - 6 views
+2. event:103 - 4 views
+3. event:101 - 4 views
+4. event:106 - 2 views
+5. event:104 - 2 views
+6. event:102 - 2 views
+PASS: Redis cache and trending demonstration completed
