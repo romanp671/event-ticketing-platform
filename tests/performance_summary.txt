@@ -1,0 +1,14 @@
+Event 101 - Music Festival
+Measured trials per method: 10
+Local Python event retrieval; excludes HTTP and warmup.
+Both methods include JSON normalization and a Redis view update.
+Benchmark uses Redis logical DB 15.
+
+Metric         Database (ms)      Redis (ms)
+Minimum               44.236           2.390
+Maximum               70.778           3.243
+Average               55.333           2.853
+Median                55.326           2.940
+
+Average speedup (database / Redis): 19.40x
+Average latency reduction: 94.84%
