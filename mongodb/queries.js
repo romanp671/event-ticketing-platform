@@ -47,3 +47,9 @@ db.event_content.find(
   { genres: { $exists: true } },
   { _id: 0, title: 1, genres: 1 }
 );
+
+// query 9: Create an index on eventId for fast event content lookups
+db.event_content.createIndex({ eventId: 1 })
+
+// query 10: Delete a sample document with deleteOne()
+db.event_content.deleteOne({ eventId: 999 });
